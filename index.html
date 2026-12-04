@@ -10,7 +10,7 @@
 <script>window.__leafPending=[];window.__leafIpc={postMessage:(m)=>window.__leafPending.push(m)};</script><script>window.__leafSettings = {"agentNotices":true,"arrangement":"","arrangements":[],"calendarField":"field:due","chatFraction":0.4,"chatSide":"left","codeIntelEnabled":true,"codeUnlocked":false,"elevenLabsModel":"eleven_flash_v2_5","flashReaderChunk":1,"flashReaderWpm":300,"graphScope":"small","hintLastLaunch":0,"hintLaunches":0,"hintsSeen":[],"homeBoxes":["scheduled","recent","favorites","books-online"],"keepRunning":true,"libraryClosed":false,"libraryList":"folders","libraryProjectPath":"","libraryWidth":240,"minimapShut":false,"readAloudSpeed":100,"readAloudVoice":"","readingUnlocked":false,"speedReaderEnabled":false,"splitFraction":0.5,"themeFamily":"random","themeMode":"daylight","themeRandomUsed":[],"updateLastChecked":0,"updateStagedVersion":"","wispAccount":"","wispAgent":"","wispDiscordMember":"","wispEffort":"","wispFolder":"","wispImessageMember":"","wispLit":false,"wispModel":"","wispName":"","wispSlackMember":""};
 window.__leafInitialState = {"active":null,"document":null,"favorites":[],"recent":[],"tabs":[]};
 window.__leafDocumentExts = ["md","markdown","mdown","mdc","xml","json","yaml","yml","eml","mht","mhtml","html","htm","txt","ini","css","csv","tsv","docx","docm","xlsx","xlsm","pptx","pptm","odt","ods","odp","epub","azw","mobi","azw3","gsheet","gdoc","gslides","ts","tsx","js","jsx","jsonc","scss","sh","bash","zsh","toml","rs","py","sql","diff","patch","env","graphql","gql"]; window.__leafPointerSuffix = ".leafpointer.json";
-window.__leafVersion = "5.46.1";
+window.__leafVersion = "5.46.2";
 window.__leafRepository = "https://github.com/ryanallen/leaftext";
 window.__leafUpdateAsset = "";
 window.__leafEmbedded = false;</script><script>window.__leafSite=true;window.__leafAssetBase="https://leaftext.com/assets/leaftext/app/";</script><script src="https://leaftext.com/assets/leaftext/app/settings.js"></script><script>// Where the vendored runtimes are served from. Injected rather than written into the fragments, because the asset scheme differs by platform and a fragment that carries a placeholder cannot be served as a static file.
@@ -359,7 +359,8 @@ window.__lt = Object.assign(window.__lt || {}, { assets: {"mermaid":"https://lea
        than on the cards, because a tab hangs off the bar's bottom edge and that
        edge is what its top corners round against. -->
   <div class="tab-bar" id="tabBar" role="tablist" aria-label="Open documents">
-    <div class="strip-part" id="stripKeys"></div>
+    <!-- The window's group of chats, where a chat of it holds a card and so has no column row to stand in: moved by columns.js to the group over that card. -->
+    <div class="strip-part" id="stripKeys"><div class="chat-head-tabs is-in-strip" id="windowChats" role="tablist" aria-label="Chats" hidden></div></div>
     <div class="strip-part strip-part-beside" id="stripBeside" hidden></div>
   </div>
   <!-- The chat column's own top row, over the chat's card in the same band the tabs hang in: the grip that drags the chat to the other side of the pages and the window's group of chats as tabs, each put away by its own cross. columns.js places it on the card below it and draws the tabs. -->
@@ -369,8 +370,6 @@ window.__lt = Object.assign(window.__lt || {}, { assets: {"mermaid":"https://lea
   </div>
   <!-- The page's own header, under the tabs: where the document in front sits, and the page's own buttons. -->
   <div class="page-head" id="pageHead">
-    <!-- The window's group of chats, where a chat of it holds the whole window and so has no column row to stand in. -->
-    <div class="chat-head-tabs is-in-page-head" id="pageHeadChats" role="tablist" aria-label="Chats" hidden></div>
     <span class="page-head-path" id="pageHeadPath"></span>
     <div class="page-head-actions">
       <button type="button" id="openButton" class="icon-button open-button" aria-label="Open" title="Open Markdown file"><span class="lt-icon lt-icon-open"></span></button>
